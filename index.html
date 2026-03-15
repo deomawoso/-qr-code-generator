@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator — Générateur de QR Code</title>
+    <meta name="description" content="Générateur de QR Code gratuit. Créez des QR codes personnalisés pour vos URLs, textes, emails et plus encore.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <rect x="2" y="2" width="12" height="12" rx="2" stroke="url(#grad1)" stroke-width="2.5"/>
+                    <rect x="22" y="2" width="12" height="12" rx="2" stroke="url(#grad1)" stroke-width="2.5"/>
+                    <rect x="2" y="22" width="12" height="12" rx="2" stroke="url(#grad1)" stroke-width="2.5"/>
+                    <rect x="24" y="24" width="8" height="8" rx="1.5" fill="url(#grad1)"/>
+                    <rect x="5" y="5" width="6" height="6" rx="1" fill="url(#grad1)"/>
+                    <rect x="25" y="5" width="6" height="6" rx="1" fill="url(#grad1)"/>
+                    <rect x="5" y="25" width="6" height="6" rx="1" fill="url(#grad1)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0" y1="0" x2="36" y2="36">
+                            <stop offset="0%" stop-color="#a78bfa"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>QR Generator</h1>
+            </div>
+            <p class="subtitle">Créez des QR codes élégants en quelques secondes</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="card">
+                    <h2 class="card-title">
+                        <span class="icon">📝</span>
+                        Contenu
+                    </h2>
+                    
+                    <div class="type-selector" id="typeSelector">
+                        <button class="type-btn active" data-type="url" id="btn-url">
+                            <span class="type-icon">🔗</span>
+                            URL
+                        </button>
+                        <button class="type-btn" data-type="text" id="btn-text">
+                            <span class="type-icon">📄</span>
+                            Texte
+                        </button>
+                        <button class="type-btn" data-type="email" id="btn-email">
+                            <span class="type-icon">📧</span>
+                            Email
+                        </button>
+                        <button class="type-btn" data-type="wifi" id="btn-wifi">
+                            <span class="type-icon">📶</span>
+                            WiFi
+                        </button>
+                        <button class="type-btn" data-type="phone" id="btn-phone">
+                            <span class="type-icon">📞</span>
+                            Téléphone
+                        </button>
+                    </div>
+
+                    <!-- URL Input -->
+                    <div class="input-group active" id="input-url">
+                        <label for="urlInput">Adresse URL</label>
+                        <input type="url" id="urlInput" placeholder="https://exemple.com" autocomplete="off">
+                    </div>
+
+                    <!-- Text Input -->
+                    <div class="input-group" id="input-text">
+                        <label for="textInput">Votre texte</label>
+                        <textarea id="textInput" placeholder="Saisissez votre texte ici..." rows="4"></textarea>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-group" id="input-email">
+                        <label for="emailInput">Adresse email</label>
+                        <input type="email" id="emailInput" placeholder="contact@exemple.com" autocomplete="off">
+                        <label for="emailSubject" class="mt-12">Objet</label>
+                        <input type="text" id="emailSubject" placeholder="Objet du message" autocomplete="off">
+                        <label for="emailBody" class="mt-12">Message</label>
+                        <textarea id="emailBody" placeholder="Corps du message..." rows="3"></textarea>
+                    </div>
+
+                    <!-- WiFi Input -->
+                    <div class="input-group" id="input-wifi">
+                        <label for="wifiSSID">Nom du réseau (SSID)</label>
+                        <input type="text" id="wifiSSID" placeholder="MonWiFi" autocomplete="off">
+                        <label for="wifiPassword" class="mt-12">Mot de passe</label>
+                        <input type="text" id="wifiPassword" placeholder="Mot de passe WiFi" autocomplete="off">
+                        <label for="wifiEncryption" class="mt-12">Sécurité</label>
+                        <select id="wifiEncryption">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Aucune</option>
+                        </select>
+                    </div>
+
+                    <!-- Phone Input -->
+                    <div class="input-group" id="input-phone">
+                        <label for="phoneInput">Numéro de téléphone</label>
+                        <input type="tel" id="phoneInput" placeholder="+33 6 12 34 56 78" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">
+                        <span class="icon">🎨</span>
+                        Personnalisation
+                    </h2>
+
+                    <div class="customization-grid">
+                        <div class="color-group">
+                            <label for="fgColor">Couleur du QR</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="fgColor" value="#1e1b4b">
+                                <span class="color-value" id="fgColorValue">#1e1b4b</span>
+                            </div>
+                        </div>
+                        <div class="color-group">
+                            <label for="bgColor">Couleur de fond</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="bgColor" value="#ffffff">
+                                <span class="color-value" id="bgColorValue">#ffffff</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="size-group">
+                        <label for="sizeRange">Taille: <span id="sizeValue">256</span>px</label>
+                        <input type="range" id="sizeRange" min="128" max="512" value="256" step="32">
+                    </div>
+
+                    <div class="correction-group">
+                        <label>Correction d'erreur</label>
+                        <div class="correction-buttons">
+                            <button class="correction-btn" data-level="L" title="7% de correction">L</button>
+                            <button class="correction-btn active" data-level="M" title="15% de correction">M</button>
+                            <button class="correction-btn" data-level="Q" title="25% de correction">Q</button>
+                            <button class="correction-btn" data-level="H" title="30% de correction">H</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">
+                    <span class="btn-text">Générer le QR Code</span>
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="output-section">
+                <div class="card qr-card">
+                    <div class="qr-placeholder" id="qrPlaceholder">
+                        <div class="placeholder-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" opacity="0.3">
+                                <rect x="4" y="4" width="20" height="20" rx="3" stroke="currentColor" stroke-width="3"/>
+                                <rect x="40" y="4" width="20" height="20" rx="3" stroke="currentColor" stroke-width="3"/>
+                                <rect x="4" y="40" width="20" height="20" rx="3" stroke="currentColor" stroke-width="3"/>
+                                <rect x="44" y="44" width="12" height="12" rx="2" fill="currentColor"/>
+                                <rect x="9" y="9" width="10" height="10" rx="1.5" fill="currentColor"/>
+                                <rect x="45" y="9" width="10" height="10" rx="1.5" fill="currentColor"/>
+                                <rect x="9" y="45" width="10" height="10" rx="1.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <p>Votre QR code apparaîtra ici</p>
+                    </div>
+                    <div class="qr-result hidden" id="qrResult">
+                        <div id="qrCode"></div>
+                    </div>
+
+                    <div class="download-actions hidden" id="downloadActions">
+                        <button class="download-btn primary" id="downloadPNG">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 12V14C3 14.5523 3.44772 15 4 15H14C14.5523 15 15 14.5523 15 14V12M9 3V11M9 11L5.5 7.5M9 11L12.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Télécharger PNG
+                        </button>
+                        <button class="download-btn secondary" id="copyBtn">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <rect x="5" y="5" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M3 13V4C3 3.44772 3.44772 3 4 3H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                            Copier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Fait avec ❤️ — QR Generator 2026</p>
+        </footer>
+    </div>
+
+    <div class="toast hidden" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">Copié dans le presse-papiers !</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
